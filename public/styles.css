@@ -116,3 +116,35 @@ html, body { overflow-x: clip; }
 .top-actions { flex: none; display: flex; flex-direction: column; gap: 0.4rem; align-items: stretch; }
 .top-actions .btn { min-height: 2.75rem; }
 @media (min-width: 48rem) { .top-actions { flex-direction: row; } }
+
+/* גרסת עמוד אחד: סרגל עליון, כותרת נמוכה, טופס צפוף בשתי עמודות */
+.util { background: var(--ink); }
+.util-in { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding-block: 0.4rem; }
+.util .btn { min-height: 2.6rem; font-size: 0.95rem; padding: 0.3rem 1rem; }
+.util .btn-dark { background: var(--warn); color: var(--ink); }
+.top-in { padding-block: 0.6rem 0; align-items: flex-end; }
+.top-in .brand { width: min(11rem, 42%); align-self: center; }
+.top-in .village { flex: 1 1 0; min-width: 0; width: auto; max-width: 24rem; margin: 0; padding: 0; margin-bottom: -2px; }
+.earth { padding-block: 0.7rem 0.8rem; border-radius: 0 0 1.25rem 1.25rem; }
+.earth h1 { font-size: 1.45rem; }
+main { padding-block: 1rem 1.5rem; }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem 1rem; padding: 1rem; }
+.form .full { grid-column: 1 / -1; }
+.form .field label, .form .label { font-size: 1rem; }
+.form input[type="text"], .form input[type="tel"], .form input[type="email"], .form select, .form textarea { min-height: 3rem; padding: 0.5rem 0.8rem; font-size: 1.05rem; }
+.form textarea { min-height: 4.2rem; }
+.form .sewage-box { padding: 0.75rem 0.9rem; gap: 0.55rem; border-radius: 0.9rem; font-size: 0.98rem; }
+.form .sewage-box strong { color: var(--warn); }
+.form .photo-pick { flex-direction: row; gap: 0.6rem; min-height: 3.4rem; padding: 0.4rem 0.75rem; font-size: 1.02rem; border-width: 2px; }
+.thumb { width: 2.8rem; height: 2.8rem; object-fit: cover; border-radius: 0.5rem; flex: none; }
+.form .gps { min-height: 3.4rem; font-size: 0.98rem; padding: 0.4rem 0.75rem; border-radius: 1rem; width: 100%; }
+footer { padding-block: 0.9rem 1.5rem; }
+@media (max-width: 30rem) {
+  .form { grid-template-columns: 1fr; }
+}
+@media (min-width: 48rem) {
+  .top-in .brand { width: 13rem; }
+  .earth h1 { font-size: 1.7rem; }
+}
+.form .sewage-box .row > .grow { flex: 1 1 8rem; }
+.form .sewage-box .btn { min-height: 2.75rem; font-size: 0.95rem; padding: 0.3rem 0.6rem; }

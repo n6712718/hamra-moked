@@ -1,0 +1,116 @@
+/* מוקד תקלות חמרה — אדמת חמרה: בתי הכפר עומדים על פס אדמה חומה-אדומה; טור אחד רחב וקריא */
+:root {
+  --clay: #8f3222;
+  --clay-dark: #6b2418;
+  --sand: #f7f1e8;
+  --paper: #ffffff;
+  --ink: #2b1b14;
+  --muted: #5c4a3f;
+  --line: #cdb9a4;
+  --green: #2f6f58;
+  --green-soft: #e4efe9;
+  --warn: #ffd9a0;
+  --error: #a3160c;
+  --font: "Rubik", "Heebo", Arial, sans-serif;
+  --radius: 1rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
+html.fs1 { font-size: 128%; }
+html.fs2 { font-size: 145%; }
+body { margin: 0; background: var(--sand); color: var(--ink); font-family: var(--font); line-height: 1.55; }
+img { max-width: 100%; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; margin: 0; }
+p { margin: 0; }
+a { color: var(--clay); }
+:focus-visible { outline: 4px solid #1d5fd1; outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.skip { position: absolute; inset-inline-start: 0.5rem; top: -5rem; background: var(--ink); color: #fff; padding: 0.75rem 1rem; border-radius: 0.5rem; z-index: 10; }
+.skip:focus { top: 0.5rem; }
+.wrap { width: 100%; max-width: 42rem; margin-inline: auto; padding-inline: 1.1rem; }
+
+/* כותרת: הלוגו על הלבן המקורי שלו, הכפר יושב ישר על האדמה */
+.top { background: var(--paper); }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem 0.25rem; }
+.brand { display: block; width: min(15rem, 62%); height: auto; min-width: 0; }
+.village { display: block; width: 100%; height: auto; max-width: 34rem; margin-inline: auto; padding-inline: 1.1rem; margin-bottom: -2px; }
+.earth { background: var(--clay); color: #fff; padding-block: 1.6rem 1.9rem; border-radius: 0 0 1.75rem 1.75rem; }
+.earth h1 { font-size: 2rem; font-weight: 800; }
+.earth p { margin-top: 0.6rem; font-size: 1.05rem; color: #fbe9e2; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.4rem; padding: 0.6rem 1.5rem; border-radius: 2rem; border: 2px solid transparent; font: inherit; font-size: 1.15rem; font-weight: 700; cursor: pointer; text-decoration: none; text-align: center; }
+.btn-primary { background: var(--clay); color: #fff; }
+.btn-primary:hover { background: var(--clay-dark); }
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-ghost { background: var(--paper); color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-green { background: var(--green); color: #fff; }
+.btn-warn { background: var(--warn); color: var(--ink); }
+.btn-small { min-height: 2.75rem; font-size: 1rem; padding: 0.4rem 1rem; }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+.btn-block { width: 100%; }
+
+main { padding-block: 1.5rem 2.5rem; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+.stack { display: flex; flex-direction: column; gap: 1.25rem; }
+.row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.row > .grow { flex: 1 1 12rem; }
+
+.progress { display: flex; flex-direction: column; gap: 0.5rem; }
+.progress-label { font-weight: 700; color: var(--clay-dark); }
+.bars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+.bars span { height: 0.5rem; border-radius: 0.25rem; background: #e2d3c2; }
+.bars span.on { background: var(--clay); }
+
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend, .step-title { font-size: 1.5rem; font-weight: 800; padding: 0; margin-bottom: 0.9rem; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+@media (max-width: 26rem) { .opts { grid-template-columns: 1fr; } }
+.opt { position: relative; display: block; }
+.opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opt span { display: flex; align-items: center; min-height: 3.6rem; padding: 0.5rem 1.25rem; background: var(--paper); border: 2px solid var(--line); border-radius: 2rem; font-size: 1.1rem; font-weight: 500; }
+.opt input:hover + span { border-color: var(--ink); }
+.opt input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; }
+.opt input:checked + span::after { content: "✓"; margin-inline-start: auto; }
+.opt input:focus-visible + span { outline: 4px solid #1d5fd1; outline-offset: 3px; }
+.opt.sewage span { border-style: dashed; border-color: var(--clay); color: var(--clay-dark); }
+
+.sewage-box { background: var(--ink); color: #fff; border-radius: 1.25rem; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.8rem; }
+.sewage-box h2 { font-size: 1.35rem; font-weight: 800; color: var(--warn); }
+.sewage-box a.link { color: #fff; }
+.sewage-box.blocking { outline: 4px solid var(--warn); }
+
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.field label, .label { font-size: 1.1rem; font-weight: 700; }
+.hint { color: var(--muted); font-size: 0.95rem; }
+input[type="text"], input[type="tel"], input[type="email"], input[type="password"], textarea, select { width: 100%; min-height: 3.4rem; padding: 0.7rem 0.9rem; font: inherit; font-size: 1.1rem; color: var(--ink); background: var(--paper); border: 2px solid #8c7867; border-radius: 0.8rem; }
+textarea { min-height: 7rem; resize: vertical; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--error); }
+.err { color: var(--error); font-weight: 700; font-size: 1rem; }
+.req { color: var(--error); }
+
+.photo-pick { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; min-height: 7rem; padding: 1rem; background: var(--paper); border: 3px dashed var(--clay); border-radius: var(--radius); color: var(--clay-dark); font-size: 1.2rem; font-weight: 700; cursor: pointer; text-align: center; }
+.photo-pick:focus-within { outline: 4px solid #1d5fd1; outline-offset: 3px; }
+.photo-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.preview { display: block; width: 100%; max-height: 22rem; object-fit: contain; background: #efe6d9; border-radius: var(--radius); border: 1px solid var(--line); }
+.note-ok { background: var(--green-soft); color: #1f4e3d; border-radius: 0.8rem; padding: 0.6rem 0.9rem; font-weight: 700; }
+.note-bad { background: #fde8e6; color: var(--error); border-radius: 0.8rem; padding: 0.6rem 0.9rem; font-weight: 700; }
+
+.done-card { text-align: center; display: flex; flex-direction: column; gap: 1rem; align-items: center; }
+.ticket { font-size: 1.6rem; font-weight: 800; letter-spacing: 0.04em; background: var(--green-soft); color: #1f4e3d; padding: 0.5rem 1.25rem; border-radius: 0.8rem; direction: ltr; }
+
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.95rem; }
+footer details { margin-top: 0.75rem; }
+footer summary { cursor: pointer; font-weight: 700; color: var(--ink); min-height: 2.75rem; display: flex; align-items: center; }
+footer details p { margin-top: 0.5rem; }
+.hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+@media (min-width: 48rem) {
+  .brand { width: 19rem; }
+  .earth h1 { font-size: 2.6rem; }
+}
+
+html, body { overflow-x: clip; }
+#fontBtn { flex: none; }

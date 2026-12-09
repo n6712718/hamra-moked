@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מוקד תקלות חמרה</title>
+<meta name="description" content="דיווח על תקלות ומפגעים במושב חמרה. הוועד מטפל או מעביר במרוכז למועצה.">
+<link rel="icon" href="/assets/hamra-wordmark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <img class="brand" src="/assets/hamra-wordmark.png" width="943" height="260" alt="חמרה – כפר שיתופי">
+    <button type="button" class="btn btn-ghost btn-small" id="fontBtn" aria-label="הגדלת הטקסט באתר">א+ הגדלת טקסט</button>
+  </div>
+  <img class="village" src="/assets/hamra-village.png" width="798" height="165" alt="">
+</header>
+<div class="earth">
+  <div class="wrap">
+    <h1>ראיתם תקלה במושב? ספרו לנו.</h1>
+    <p>שלושה צעדים קצרים. הוועד מטפל בתקלה או מעביר אותה במרוכז למועצה.</p>
+  </div>
+</div>
+
+<main id="main" class="wrap">
+  <form id="f" class="stack" novalidate>
+    <div class="progress" id="progress">
+      <div class="progress-label" id="progressLabel" aria-live="polite">שלב 1 מתוך 3 · סוג התקלה</div>
+      <div class="bars" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+    </div>
+
+    <!-- שלב 1 -->
+    <section id="step1" class="stack">
+      <fieldset>
+        <legend id="t1" tabindex="-1">מה סוג התקלה?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="category" value="תאורת רחוב"><span>תאורת רחוב</span></label>
+          <label class="opt"><input type="radio" name="category" value="כבישים ומדרכות"><span>כבישים ומדרכות</span></label>
+          <label class="opt"><input type="radio" name="category" value="מים והשקיה"><span>מים והשקיה</span></label>
+          <label class="opt"><input type="radio" name="category" value="חשמל"><span>חשמל</span></label>
+          <label class="opt"><input type="radio" name="category" value="גינון ועצים"><span>גינון ועצים</span></label>
+          <label class="opt"><input type="radio" name="category" value="פסולת וניקיון"><span>פסולת וניקיון</span></label>
+          <label class="opt"><input type="radio" name="category" value="ביטחון וגדר"><span>ביטחון וגדר</span></label>
+          <label class="opt"><input type="radio" name="category" value="מבני ציבור וגני משחקים"><span>מבני ציבור וגני משחקים</span></label>
+          <label class="opt"><input type="radio" name="category" value="מפגע בטיחותי"><span>מפגע בטיחותי</span></label>
+          <label class="opt"><input type="radio" name="category" value="בעלי חיים ומזיקים"><span>בעלי חיים ומזיקים</span></label>
+          <label class="opt"><input type="radio" name="category" value="אחר"><span>אחר</span></label>
+          <label class="opt sewage"><input type="radio" name="category" value="ביוב"><span>ביוב</span></label>
+        </div>
+        <p class="err" id="e-category" role="alert" hidden>בחרו את סוג התקלה כדי להמשיך.</p>
+      </fieldset>
+
+      <div class="sewage-box" id="sewageBox">
+        <h2 id="sewageTitle">ביוב? רק במוקד 106 של המועצה</h2>
+        <p id="sewageText">תקלות ביוב לא נפתחות כאן. פותחים פנייה ישירות במוקד המועצה, והיא מטופלת משם.</p>
+        <div class="row">
+          <a class="btn btn-warn grow" href="tel:106">חיוג למוקד 106</a>
+          <a class="btn btn-ghost grow" id="sewageLink" href="https://www.jordanvalley.org.il/162/" target="_blank" rel="noopener">פתיחת פנייה באתר המועצה</a>
+        </div>
+        <p>מספר המוקד: <strong dir="ltr">106</strong></p>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="next1">המשך: איפה התקלה?</button>
+    </section>
+
+    <!-- שלב 2 -->
+    <section id="step2" class="stack" hidden>
+      <h2 class="step-title" id="t2" tabindex="-1">איפה התקלה, ואיך היא נראית?</h2>
+      <div class="field">
+        <label for="location">מיקום מדויק <span class="req">(חובה)</span></label>
+        <p class="hint" id="h-location">כתבו כך שמי שלא מכיר ימצא: ליד איזה בית, מול מה, באיזה צד של הכביש.</p>
+        <textarea id="location" name="location" rows="2" maxlength="300" aria-describedby="h-location e-location" required></textarea>
+        <p class="err" id="e-location" role="alert" hidden>כתבו איפה בדיוק התקלה.</p>
+      </div>
+      <div class="field">
+        <button type="button" class="btn btn-ghost" id="gpsBtn">הוספת המיקום שלי מהטלפון (לא חובה)</button>
+        <p id="gpsMsg" aria-live="polite" hidden></p>
+      </div>
+      <div class="field">
+        <span class="label" id="l-photo">תמונה של התקלה <span class="req">(חובה)</span></span>
+        <label class="photo-pick" id="photoPick">
+          <input type="file" id="photo" accept="image/*" aria-labelledby="l-photo" aria-describedby="e-photo">
+          <span id="photoPickText">צלמו או בחרו תמונה</span>
+        </label>
+        <img class="preview" id="preview" alt="התמונה שנבחרה" hidden>
+        <p class="err" id="e-photo" role="alert" hidden>צרפו תמונה של התקלה. בלי תמונה אי אפשר לשלוח.</p>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-ghost" id="back2">חזרה</button>
+        <button type="button" class="btn btn-primary grow" id="next2">המשך: פרטים ושליחה</button>
+      </div>
+    </section>
+
+    <!-- שלב 3 -->
+    <section id="step3" class="stack" hidden>
+      <h2 class="step-title" id="t3" tabindex="-1">פירוט ופרטי המדווח</h2>
+      <div class="field">
+        <label for="details">פירוט התקלה</label>
+        <p class="hint" id="h-details">מה קרה, ממתי, והאם יש סכנה.</p>
+        <textarea id="details" name="details" rows="4" maxlength="2000" aria-describedby="h-details"></textarea>
+      </div>
+      <div class="field">
+        <label for="name">שם מלא <span class="req">(חובה)</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="80" aria-describedby="e-name" required>
+        <p class="err" id="e-name" role="alert" hidden>כתבו שם מלא.</p>
+      </div>
+      <div class="field">
+        <label for="phone">טלפון נייד <span class="req">(חובה)</span></label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" dir="ltr" aria-describedby="e-phone" required>
+        <p class="err" id="e-phone" role="alert" hidden>כתבו מספר טלפון תקין, למשל 050-1234567.</p>
+      </div>
+      <div class="field">
+        <label for="email">מייל <span class="req">(חובה)</span></label>
+        <p class="hint" id="h-email">לכאן נשלח לכם עדכון כשהתקלה תטופל או כשיהיה שינוי בטיפול.</p>
+        <input type="email" id="email" name="email" autocomplete="email" maxlength="120" dir="ltr" aria-describedby="h-email e-email" required>
+        <p class="err" id="e-email" role="alert" hidden>כתבו כתובת מייל תקינה, למשל name@gmail.com.</p>
+      </div>
+      <div class="hp" aria-hidden="true"><label>לא למלא<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="note-bad" id="sendErr" role="alert" hidden></p>
+      <div class="row">
+        <button type="button" class="btn btn-ghost" id="back3">חזרה</button>
+        <button type="submit" class="btn btn-primary grow" id="sendBtn">שליחת הדיווח</button>
+      </div>
+      <p class="hint">הפרטים נשמרים אצל ועד המושב לצורך הטיפול בתקלה בלבד.</p>
+    </section>
+  </form>
+
+  <section id="done" class="card done-card" hidden>
+    <h2 class="step-title" id="tDone" tabindex="-1" style="margin:0">הדיווח התקבל. תודה!</h2>
+    <p>מספר הפנייה שלכם:</p>
+    <p class="ticket" id="ticket"></p>
+    <p>הוועד קיבל את הפרטים. נעדכן אתכם במייל כשיהיה שינוי בטיפול.</p>
+    <button type="button" class="btn btn-primary" id="againBtn">דיווח על תקלה נוספת</button>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>מוקד תקלות · חמרה, כפר שיתופי · <a href="/admin">כניסת מנהל</a></p>
+    <details>
+      <summary>הצהרת נגישות</summary>
+      <p>האתר נבנה לפי הנחיות הנגישות WCAG 2.1 ברמה AA ותקן ישראלי 5568: מבנה כותרות תקין, ניווט מלא במקלדת, תמיכה בקוראי מסך, ניגודיות צבעים גבוהה, כפתורים גדולים ואפשרות להגדלת הטקסט. נתקלתם בקושי? כתבו לוועד המושב: <a href="mailto:hamra-m@smile.net.il" dir="ltr">hamra-m@smile.net.il</a> ונתקן.</p>
+    </details>
+    <details>
+      <summary>פרטיות</summary>
+      <p>השם, הטלפון, המייל, התמונה והמיקום שתמסרו נשמרים אצל ועד המושב ומשמשים רק לטיפול בתקלה, כולל העברתה לבעל מקצוע או למועצה. לעיון, תיקון או מחיקה של הפרטים פנו לוועד: <a href="mailto:hamra-m@smile.net.il" dir="ltr">hamra-m@smile.net.il</a>.</p>
+    </details>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("f");
+  var steps = [$("step1"), $("step2"), $("step3")];
+  var titles = [$("t1"), $("t2"), $("t3")];
+  var labels = ["סוג התקלה", "מיקום ותמונה", "פרטים ושליחה"];
+  var photoBlob = null, gps = null, current = 0;
+
+  /* הגדלת טקסט */
+  var fs = 0;
+  try { fs = Number(localStorage.getItem("hamra_fs")) || 0; } catch (e) {}
+  function applyFs() {
+    document.documentElement.classList.toggle("fs1", fs === 1);
+    document.documentElement.classList.toggle("fs2", fs === 2);
+    $("fontBtn").textContent = fs === 2 ? "א טקסט רגיל" : "א+ הגדלת טקסט";
+    $("fontBtn").setAttribute("aria-label", fs === 2 ? "החזרת הטקסט לגודל רגיל" : "הגדלת הטקסט באתר");
+  }
+  applyFs();
+  $("fontBtn").addEventListener("click", function () {
+    fs = (fs + 1) % 3;
+    try { localStorage.setItem("hamra_fs", String(fs)); } catch (e) {}
+    applyFs();
+  });
+
+  /* פרטי קשר שנשמרו מהפעם הקודמת */
+  try {
+    var saved = JSON.parse(localStorage.getItem("hamra_contact") || "{}");
+    ["name", "phone", "email"].forEach(function (k) { if (saved[k]) $(k).value = saved[k]; });
+  } catch (e) {}
+
+  function show(i, focus) {
+    current = i;
+    steps.forEach(function (s, n) { s.hidden = n !== i; });
+    $("progressLabel").textContent = "שלב " + (i + 1) + " מתוך 3 · " + labels[i];
+    var bars = document.querySelectorAll(".bars span");
+    for (var n = 0; n < bars.length; n++) bars[n].classList.toggle("on", n <= i);
+    if (focus !== false) {
+      titles[i].focus({ preventScroll: true });
+      $("progress").scrollIntoView({ block: "start" });
+    }
+  }
+  function setErr(id, on, input) {
+    $(id).hidden = !on;
+    if (input) input.setAttribute("aria-invalid", on ? "true" : "false");
+    return on;
+  }
+  function category() {
+    var c = form.querySelector('input[name="category"]:checked');
+    return c ? c.value : "";
+  }
+
+  /* ביוב: חסימה והפניה למוקד 106 */
+  function syncSewage() {
+    var isSewage = category() === "ביוב";
+    $("sewageBox").classList.toggle("blocking", isSewage);
+    $("sewageTitle").textContent = isSewage ? "על ביוב לא מדווחים כאן" : "ביוב? רק במוקד 106 של המועצה";
+    $("sewageText").textContent = isSewage
+      ? "בחרתם ביוב. אי אפשר לפתוח כאן פנייה על ביוב. פתחו אותה עכשיו ישירות במוקד 106 של המועצה:"
+      : "תקלות ביוב לא נפתחות כאן. פותחים פנייה ישירות במוקד המועצה, והיא מטופלת משם.";
+    $("next1").disabled = isSewage;
+    $("next1").textContent = isSewage ? "לביוב פונים למוקד 106" : "המשך: איפה התקלה?";
+    if (isSewage) { $("e-category").hidden = true; $("sewageBox").scrollIntoView({ block: "center" }); }
+  }
+  form.addEventListener("change", function (e) {
+    if (e.target.name === "category") { $("e-category").hidden = true; syncSewage(); }
+  });
+
+  $("next1").addEventListener("click", function () {
+    var c = category();
+    if (c === "ביוב") return;
+    if (setErr("e-category", !c)) { $("e-category").scrollIntoView({ block: "center" }); return; }
+    show(1);
+  });
+  $("back2").addEventListener("click", function () { show(0); });
+  $("back3").addEventListener("click", function () { show(1); });
+  $("next2").addEventListener("click", function () {
+    var badLoc = setErr("e-location", $("location").value.trim().length < 3, $("location"));
+    var badPhoto = setErr("e-photo", !photoBlob);
+    if (badLoc) { $("location").focus(); return; }
+    if (badPhoto) { $("photo").focus(); $("e-photo").scrollIntoView({ block: "center" }); return; }
+    show(2);
+  });
+
+  /* GPS */
+  $("gpsBtn").addEventListener("click", function () {
+    var msg = $("gpsMsg");
+    msg.hidden = false;
+    if (!navigator.geolocation) { msg.className = "note-bad"; msg.textContent = "הטלפון לא תומך באיתור מיקום. תארו את המיקום במילים."; return; }
+    msg.className = "hint"; msg.textContent = "מאתר מיקום…";
+    navigator.geolocation.getCurrentPosition(function (p) {
+      gps = { lat: p.coords.latitude, lng: p.coords.longitude };
+      msg.className = "note-ok"; msg.textContent = "המיקום מהטלפון נוסף לדיווח ✓ (עדיין צריך לתאר במילים)";
+    }, function () {
+      gps = null;
+      msg.className = "note-bad"; msg.textContent = "לא הצלחנו לקבל מיקום מהטלפון. אפשר להמשיך עם תיאור במילים.";
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  });
+
+  /* תמונה: הקטנה לפני שליחה כדי שתעלה מהר גם בקליטה חלשה */
+  function shrink(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var max = 1600, w = img.naturalWidth, h = img.naturalHeight;
+        var k = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement("canvas");
+        c.width = Math.round(w * k); c.height = Math.round(h * k);
+        var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { b ? resolve(b) : reject(new Error("blob")); }, "image/jpeg", 0.82);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("decode")); };
+      img.src = url;
+    });
+  }
+  $("photo").addEventListener("change", function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    var err = $("e-photo");
+    function use(blob) {
+      photoBlob = blob;
+      err.hidden = true;
+      var pv = $("preview");
+      if (pv.src) URL.revokeObjectURL(pv.src);
+      pv.src = URL.createObjectURL(blob);
+      pv.hidden = false;
+      $("photoPickText").textContent = "החלפת התמונה";
+    }
+    function fail(text) { photoBlob = null; $("preview").hidden = true; err.textContent = text; err.hidden = false; }
+    if (file.type && file.type.indexOf("image/") !== 0) { fail("הקובץ שנבחר אינו תמונה. בחרו תמונה."); return; }
+    shrink(file).then(use, function () {
+      if (file.size <= 4000000) use(file);
+      else fail("לא הצלחנו לקרוא את התמונה. נסו לצלם שוב או לבחור תמונה אחרת.");
+    });
+  });
+
+  var ERR = {
+    name: "כתבו שם מלא.", phone: "מספר הטלפון לא תקין.", email: "כתובת המייל לא תקינה.",
+    location: "חסר מיקום מדויק.", photo: "חסרה תמונה.", photo_type: "הקובץ אינו תמונה.",
+    photo_size: "התמונה גדולה מדי. נסו תמונה אחרת.", category: "חסר סוג תקלה.",
+    sewage: "על ביוב פונים ישירות למוקד 106 של המועצה."
+  };
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (current !== 2) return;
+    var name = $("name").value.trim(), phone = $("phone").value.trim(), email = $("email").value.trim();
+    var b1 = setErr("e-name", name.length < 2, $("name"));
+    var b2 = setErr("e-phone", !/^[\d+\-() ]{9,20}$/.test(phone), $("phone"));
+    var b3 = setErr("e-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), $("email"));
+    if (b1) { $("name").focus(); return; }
+    if (b2) { $("phone").focus(); return; }
+    if (b3) { $("email").focus(); return; }
+
+    var btn = $("sendBtn"), sendErr = $("sendErr");
+    sendErr.hidden = true;
+    btn.disabled = true; btn.textContent = "שולח…";
+    var cat = category(), loc = $("location").value.trim(), det = $("details").value.trim();
+    var fd = new FormData();
+    fd.append("category", cat); fd.append("location", loc); fd.append("details", det);
+    fd.append("name", name); fd.append("phone", phone); fd.append("email", email);
+    fd.append("website", form.elements.website.value);
+    if (gps) { fd.append("lat", gps.lat); fd.append("lng", gps.lng); }
+    fd.append("photo", photoBlob, "photo.jpg");
+
+    fetch("/api/reports", { method: "POST", body: fd }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
+    }).then(function (res) {
+      if (!res.ok || !res.j.id) throw new Error(ERR[res.j.error] || "השליחה נכשלה. בדקו את החיבור לאינטרנט ונסו שוב.");
+      try { localStorage.setItem("hamra_contact", JSON.stringify({ name: name, phone: phone, email: email })); } catch (e2) {}
+      form.hidden = true;
+      $("ticket").textContent = res.j.id;
+      $("done").hidden = false;
+      $("tDone").focus({ preventScroll: true });
+      $("done").scrollIntoView({ block: "center" });
+    }).catch(function (err) {
+      sendErr.textContent = err.message || "השליחה נכשלה. נסו שוב.";
+      sendErr.hidden = false;
+    }).then(function () { btn.disabled = false; btn.textContent = "שליחת הדיווח"; });
+  });
+
+  $("againBtn").addEventListener("click", function () {
+    var keep = { name: $("name").value, phone: $("phone").value, email: $("email").value };
+    form.reset();
+    $("name").value = keep.name; $("phone").value = keep.phone; $("email").value = keep.email;
+    photoBlob = null; gps = null;
+    $("preview").hidden = true; $("gpsMsg").hidden = true;
+    $("photoPickText").textContent = "צלמו או בחרו תמונה";
+    syncSewage();
+    $("done").hidden = true; form.hidden = false;
+    show(0);
+  });
+})();
+</script>
+</body>
+</html>

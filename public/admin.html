@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ניהול תקלות חמרה</title>
+<link rel="icon" href="/assets/hamra-wordmark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.admin-wrap { max-width: 64rem; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; }
+.tile { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1.1rem; }
+.tile b { display: block; font-size: 2rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile.open b { color: var(--clay); }
+.tile.done b { color: var(--green); }
+.tools { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end; }
+.tools .field { flex: 1 1 12rem; }
+.check { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-weight: 500; }
+.check input { width: 1.5rem; height: 1.5rem; accent-color: var(--clay); }
+.list { display: flex; flex-direction: column; gap: 1rem; }
+.rep { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
+.rep.is-done { background: #f3f6f3; }
+.rep-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.7rem; background: #efe6d9; border: 1px solid var(--line); display: block; }
+.rep-photo-btn { padding: 0; border: 0; background: none; cursor: zoom-in; display: block; width: 100%; }
+.rep-body { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.rep-head { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.chip { display: inline-block; padding: 0.15rem 0.8rem; border-radius: 1rem; font-weight: 700; font-size: 0.95rem; background: var(--ink); color: #fff; }
+.chip.done { background: var(--green); }
+.chip.closed { background: #6b6b6b; }
+.chip.in_progress, .chip.forwarded { background: #1f4f8f; }
+.chip.deferred { background: #8a5a00; }
+.upd { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 0.6rem; margin-top: 0.4rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.upd .field label { font-size: 0.95rem; }
+.upd select, .upd textarea { min-height: 2.9rem; font-size: 1rem; }
+.upd textarea { min-height: 2.9rem; }
+.upd .rep-actions { grid-column: 1 / -1; align-items: center; }
+@media (max-width: 36rem) { .upd { grid-template-columns: 1fr; } }
+.rep-id { font-weight: 700; direction: ltr; font-variant-numeric: tabular-nums; }
+.rep-date { color: var(--muted); font-size: 0.95rem; }
+.rep h3 { font-size: 1.15rem; overflow-wrap: anywhere; }
+.rep p { overflow-wrap: anywhere; white-space: pre-line; }
+.rep dl { margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 1rem; }
+.rep dt { display: inline; font-weight: 700; }
+.rep dd { display: inline; margin: 0; }
+.rep-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+.empty { text-align: center; color: var(--muted); padding: 2rem 1rem; }
+dialog { border: 0; border-radius: var(--radius); padding: 0.75rem; max-width: min(96vw, 60rem); background: var(--paper); }
+dialog::backdrop { background: rgba(43, 27, 20, 0.75); }
+dialog img { display: block; max-width: 100%; max-height: 80vh; margin-bottom: 0.75rem; }
+#printArea { display: none; }
+@media (max-width: 36rem) { .rep { grid-template-columns: 1fr; } }
+@media print {
+  body { background: #fff; }
+  body > *:not(#printArea) { display: none !important; }
+  #printArea { display: block; font-size: 11pt; color: #000; }
+  #printArea h1 { font-size: 18pt; margin-bottom: 4pt; }
+  #printArea .p-meta { margin-bottom: 12pt; }
+  .p-item { display: grid; grid-template-columns: 62mm 1fr; gap: 6mm; border: 1px solid #999; border-radius: 3mm; padding: 4mm; margin-bottom: 5mm; break-inside: avoid; }
+  .p-item img { width: 62mm; max-height: 62mm; object-fit: cover; }
+  .p-item h2 { font-size: 13pt; margin-bottom: 2mm; }
+  .p-item p { margin-bottom: 1.5mm; white-space: pre-line; overflow-wrap: anywhere; }
+  .p-box { display: inline-block; width: 4.5mm; height: 4.5mm; border: 1px solid #000; vertical-align: middle; margin-inline-end: 2mm; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
+<header class="top" style="border-bottom:1px solid var(--line)">
+  <div class="wrap admin-wrap top-in" style="padding-block:0.75rem">
+    <a href="/"><img class="brand" style="width:11rem" src="/assets/hamra-wordmark.png" width="943" height="260" alt="חמרה – חזרה לדף הדיווח"></a>
+    <button type="button" class="btn btn-ghost btn-small" id="logoutBtn" hidden>יציאה</button>
+  </div>
+</header>
+
+<main id="main" class="wrap admin-wrap">
+  <!-- כניסה -->
+  <section id="login" class="card stack" style="max-width:26rem;margin-inline:auto">
+    <h1 class="step-title" style="margin:0">כניסת מנהל</h1>
+    <form id="loginForm" class="stack" novalidate>
+      <div class="field">
+        <label for="user">שם משתמש</label>
+        <input type="text" id="user" autocomplete="username" autocapitalize="none" dir="ltr" required>
+      </div>
+      <div class="field">
+        <label for="pass">סיסמה</label>
+        <input type="password" id="pass" autocomplete="current-password" dir="ltr" required>
+      </div>
+      <p class="note-bad" id="loginErr" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block" id="loginBtn">כניסה</button>
+    </form>
+  </section>
+
+  <!-- לוח ניהול -->
+  <section id="panel" class="stack" hidden>
+    <div class="bar">
+      <h1 class="step-title" style="margin:0" id="panelTitle" tabindex="-1">תקלות במושב</h1>
+      <button type="button" class="btn btn-ghost btn-small" id="refreshBtn">רענון</button>
+    </div>
+    <div class="tiles">
+      <div class="tile open"><b id="nOpen">–</b>פתוחות</div>
+      <div class="tile done"><b id="nDone">–</b>טופלו או נסגרו</div>
+      <div class="tile"><b id="nWeek">–</b>נפתחו ב-7 הימים האחרונים</div>
+    </div>
+    <div class="card stack">
+      <div class="tools">
+        <div class="field">
+          <label for="catFilter">סינון לפי סיווג</label>
+          <select id="catFilter"><option value="">כל הסיווגים</option></select>
+        </div>
+        <label class="check"><input type="checkbox" id="showDone"> הצגת תקלות שטופלו או נסגרו</label>
+      </div>
+      <div class="tools">
+        <button type="button" class="btn btn-dark" id="printBtn">דוח לאיש מקצוע (הדפסה / PDF)</button>
+        <button type="button" class="btn btn-ghost" id="csvBtn">הורדת קובץ אקסל (CSV)</button>
+        <label class="check"><input type="checkbox" id="hideContact"> בלי פרטי התושבים בדוח</label>
+      </div>
+      <p class="hint">הדוח כולל את כל התקלות שעוד לא טופלו, לפי הסינון שנבחר. תקלה שסומנה "טופלה" או "נסגרה" לא תופיע בו. בכל עדכון סטטוס התושב מקבל מייל.</p>
+    </div>
+    <p id="status" class="hint" aria-live="polite"></p>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+
+<dialog id="photoDlg" aria-label="תמונת התקלה">
+  <img id="photoBig" alt="תמונת התקלה בגודל מלא">
+  <button type="button" class="btn btn-primary btn-block" id="photoClose">סגירה</button>
+</dialog>
+
+<div id="printArea"></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var token = null, reports = [], photoCache = {};
+  var ST = { open: "פתוחה", in_progress: "בטיפול", forwarded: "הועברה למועצה", deferred: "נדחתה למועד מאוחר יותר", done: "טופלה", closed: "נסגרה ללא טיפול" };
+  function isClosed(r) { return r.status === "done" || r.status === "closed"; }
+  try { token = sessionStorage.getItem("hamra_admin"); } catch (e) {}
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    for (var k in (attrs || {})) {
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "class") n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function fmt(iso) {
+    try { return new Date(iso).toLocaleString("he-IL", { timeZone: "Asia/Jerusalem", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); }
+    catch (e) { return iso; }
+  }
+  function mapUrl(r) { return r.lat != null && r.lng != null ? "https://www.google.com/maps?q=" + r.lat + "," + r.lng : ""; }
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ Authorization: "Bearer " + token }, opts.headers || {});
+    return fetch(path, opts).then(function (r) {
+      if (r.status === 401) { logout("פג תוקף הכניסה. היכנסו שוב."); throw new Error("401"); }
+      if (!r.ok) throw new Error("server");
+      return r;
+    });
+  }
+  function photoUrl(id) {
+    if (!photoCache[id]) {
+      photoCache[id] = api("/api/photo/" + id).then(function (r) { return r.blob(); }).then(function (b) { return URL.createObjectURL(b); });
+    }
+    return photoCache[id];
+  }
+
+  /* כניסה ויציאה */
+  function showPanel() {
+    $("login").hidden = true; $("panel").hidden = false; $("logoutBtn").hidden = false;
+    load();
+  }
+  function logout(msg) {
+    token = null;
+    try { sessionStorage.removeItem("hamra_admin"); } catch (e) {}
+    $("panel").hidden = true; $("login").hidden = false; $("logoutBtn").hidden = true;
+    $("pass").value = "";
+    if (msg) { $("loginErr").textContent = msg; $("loginErr").hidden = false; }
+  }
+  $("logoutBtn").addEventListener("click", function () { logout(); });
+  $("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = $("loginBtn"), err = $("loginErr");
+    err.hidden = true; btn.disabled = true; btn.textContent = "בודק…";
+    fetch("/api/login", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user: $("user").value, pass: $("pass").value })
+    }).then(function (r) {
+      if (r.status === 401) throw new Error("שם המשתמש או הסיסמה שגויים.");
+      if (r.status === 429) throw new Error("יותר מדי ניסיונות. המתינו דקה ונסו שוב.");
+      if (!r.ok) throw new Error("הכניסה נכשלה. נסו שוב בעוד רגע.");
+      return r.json();
+    }).then(function (j) {
+      token = j.token;
+      try { sessionStorage.setItem("hamra_admin", token); } catch (e2) {}
+      showPanel();
+      $("panelTitle").focus();
+    }).catch(function (ex) {
+      err.textContent = ex.message; err.hidden = false;
+    }).then(function () { btn.disabled = false; btn.textContent = "כניסה"; });
+  });
+
+  /* טעינה והצגה */
+  function load() {
+    $("status").textContent = "טוען תקלות…";
+    api("/api/reports").then(function (r) { return r.json(); }).then(function (j) {
+      reports = j.reports || [];
+      $("status").textContent = "";
+      fillCats(); render();
+    }).catch(function (ex) {
+      if (ex.message !== "401") $("status").textContent = "לא הצלחנו לטעון את התקלות. לחצו על רענון.";
+    });
+  }
+  $("refreshBtn").addEventListener("click", load);
+
+  function fillCats() {
+    var sel = $("catFilter"), cur = sel.value, seen = {};
+    reports.forEach(function (r) { seen[r.category] = true; });
+    while (sel.options.length > 1) sel.remove(1);
+    Object.keys(seen).sort(function (a, b) { return a.localeCompare(b, "he"); }).forEach(function (c) {
+      sel.appendChild(el("option", { value: c, text: c }));
+    });
+    sel.value = seen[cur] ? cur : "";
+  }
+  function openFiltered() {
+    var cat = $("catFilter").value;
+    return reports.filter(function (r) { return !isClosed(r) && (!cat || r.category === cat); });
+  }
+  function render() {
+    var cat = $("catFilter").value, showDone = $("showDone").checked;
+    var weekAgo = Date.now() - 7 * 864e5;
+    $("nOpen").textContent = reports.filter(function (r) { return !isClosed(r); }).length;
+    $("nDone").textContent = reports.filter(isClosed).length;
+    $("nWeek").textContent = reports.filter(function (r) { return new Date(r.createdAt).getTime() > weekAgo; }).length;
+    var items = reports.filter(function (r) {
+      return (!cat || r.category === cat) && (showDone || !isClosed(r));
+    });
+    var list = $("list");
+    list.textContent = "";
+    if (!items.length) {
+      list.appendChild(el("p", { class: "card empty", text: reports.length ? "אין תקלות להצגה בסינון הזה." : "עדיין לא התקבלו דיווחים." }));
+      return;
+    }
+    items.forEach(function (r) { list.appendChild(card(r)); });
+  }
+  $("catFilter").addEventListener("change", render);
+  $("showDone").addEventListener("change", render);
+
+  function card(r) {
+    var done = isClosed(r);
+    var img = el("img", { class: "rep-photo", alt: "תמונת התקלה: " + r.category, loading: "lazy" });
+    var imgBtn = el("button", { type: "button", class: "rep-photo-btn", "aria-label": "הגדלת התמונה של פנייה " + r.id }, [img]);
+    photoUrl(r.id).then(function (u) { img.src = u; }).catch(function () { img.alt = "התמונה לא נטענה"; });
+    imgBtn.addEventListener("click", function () {
+      photoUrl(r.id).then(function (u) { $("photoBig").src = u; $("photoDlg").showModal(); }).catch(function () {});
+    });
+
+    var head = el("div", { class: "rep-head" }, [
+      el("span", { class: "chip", text: r.category }),
+      el("span", { class: "chip " + r.status, text: ST[r.status] || r.status }),
+      el("span", { class: "rep-id", text: r.id }),
+      el("span", { class: "rep-date", text: fmt(r.createdAt) })
+    ]);
+    var kids = [head, el("h3", { text: r.location })];
+    var m = mapUrl(r);
+    if (m) kids.push(el("p", {}, [el("a", { href: m, target: "_blank", rel: "noopener", text: "פתיחת המיקום במפה" })]));
+    if (r.details) kids.push(el("p", { text: r.details }));
+    var dl = el("dl", {}, [
+      el("div", {}, [el("dt", { text: "מדווח: " }), el("dd", { text: r.name })]),
+      el("div", {}, [el("dt", { text: "טלפון: " }), el("dd", {}, [el("a", { href: "tel:" + r.phone.replace(/[^\d+]/g, ""), dir: "ltr", text: r.phone })])])
+    ]);
+    if (r.email) dl.appendChild(el("div", {}, [el("dt", { text: "מייל: " }), el("dd", {}, [el("a", { href: "mailto:" + r.email, dir: "ltr", text: r.email })])]));
+    kids.push(dl);
+    if (r.note) kids.push(el("p", { class: "rep-date", text: "הודעה אחרונה לתושב: " + r.note }));
+    if (done && r.doneAt) kids.push(el("p", { class: "rep-date", text: "נסגר: " + fmt(r.doneAt) }));
+
+    var sel = el("select", { id: "st-" + r.id });
+    Object.keys(ST).forEach(function (k) { sel.appendChild(el("option", { value: k, text: ST[k] })); });
+    sel.value = ST[r.status] ? r.status : "open";
+    var note = el("textarea", { id: "nt-" + r.id, rows: "1", maxlength: "1000", placeholder: "למשל: יטופל ביום ראשון" });
+    var btn = el("button", { type: "button", class: "btn btn-small btn-green", text: "עדכון ושליחת מייל לתושב" });
+    var quick = done ? null : el("button", { type: "button", class: "btn btn-small btn-ghost", text: "סימון כטופלה" });
+    function update(status) {
+      btn.disabled = true; if (quick) quick.disabled = true;
+      api("/api/reports/" + r.id, {
+        method: "PATCH", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: status, note: note.value })
+      }).then(function (res) { return res.json(); }).then(function (j) {
+        var i = reports.findIndex(function (x) { return x.id === r.id; });
+        if (i >= 0) reports[i] = j.report;
+        $("status").textContent = "פנייה " + r.id + " עודכנה: " + ST[status] + ". " + (j.mailed ? "נשלח מייל לתושב." : "המייל לתושב לא נשלח (שליחת המיילים עוד לא הוגדרה או שנכשלה).");
+        render();
+        $("status").scrollIntoView({ block: "center" });
+      }).catch(function (ex) {
+        btn.disabled = false; if (quick) quick.disabled = false;
+        if (ex.message !== "401") $("status").textContent = "העדכון נכשל. נסו שוב.";
+      });
+    }
+    btn.addEventListener("click", function () { update(sel.value); });
+    if (quick) quick.addEventListener("click", function () { update("done"); });
+    kids.push(el("div", { class: "upd" }, [
+      el("div", { class: "field" }, [el("label", { for: "st-" + r.id, text: "סטטוס" }), sel]),
+      el("div", { class: "field" }, [el("label", { for: "nt-" + r.id, text: "הודעה לתושב (לא חובה)" }), note]),
+      el("div", { class: "rep-actions" }, [btn, quick])
+    ]));
+    return el("article", { class: "rep" + (done ? " is-done" : "") }, [imgBtn, el("div", { class: "rep-body" }, kids)]);
+  }
+  $("photoClose").addEventListener("click", function () { $("photoDlg").close(); });
+
+  /* דוח להדפסה / PDF */
+  $("printBtn").addEventListener("click", function () {
+    var items = openFiltered(), hide = $("hideContact").checked, cat = $("catFilter").value;
+    if (!items.length) { $("status").textContent = "אין תקלות לדוח בסינון הזה."; return; }
+    var btn = $("printBtn");
+    btn.disabled = true; $("status").textContent = "מכין דוח…";
+    Promise.all(items.map(function (r) { return photoUrl(r.id).catch(function () { return ""; }); })).then(function (urls) {
+      var area = $("printArea");
+      area.textContent = "";
+      area.appendChild(el("h1", { text: "חמרה – דוח תקלות פתוחות" + (cat ? ": " + cat : "") }));
+      area.appendChild(el("p", { class: "p-meta", text: "הופק: " + fmt(new Date().toISOString()) + " · " + items.length + " תקלות" }));
+      var loads = [];
+      items.forEach(function (r, i) {
+        var img = el("img", { alt: "" });
+        if (urls[i]) { loads.push(new Promise(function (ok) { img.onload = img.onerror = ok; })); img.src = urls[i]; }
+        var body = [
+          el("h2", { text: (i + 1) + ". " + r.category + " · " + r.id + " · " + (ST[r.status] || "") }),
+          el("p", {}, [el("b", { text: "מיקום: " }), document.createTextNode(r.location)])
+        ];
+        var m = mapUrl(r);
+        if (m) body.push(el("p", { dir: "ltr", text: m }));
+        if (r.details) body.push(el("p", {}, [el("b", { text: "פירוט: " }), document.createTextNode(r.details)]));
+        body.push(el("p", {}, [el("b", { text: "נפתח: " }), document.createTextNode(fmt(r.createdAt))]));
+        if (!hide) body.push(el("p", {}, [el("b", { text: "מדווח: " }), document.createTextNode(r.name + " · " + r.phone)]));
+        body.push(el("p", {}, [el("span", { class: "p-box" }), document.createTextNode("טופל    תאריך: __________   הערות: ____________________")]));
+        area.appendChild(el("div", { class: "p-item" }, [img, el("div", {}, body)]));
+      });
+      return Promise.all(loads);
+    }).then(function () {
+      $("status").textContent = "";
+      btn.disabled = false;
+      window.print();
+    }).catch(function () { btn.disabled = false; $("status").textContent = "הכנת הדוח נכשלה. נסו שוב."; });
+  });
+
+  /* קובץ CSV לאקסל */
+  $("csvBtn").addEventListener("click", function () {
+    var items = openFiltered(), hide = $("hideContact").checked;
+    if (!items.length) { $("status").textContent = "אין תקלות לדוח בסינון הזה."; return; }
+    function cell(v) {
+      v = String(v == null ? "" : v);
+      if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+      return '"' + v.replace(/"/g, '""') + '"';
+    }
+    var head = ["מספר פנייה", "נפתח", "סטטוס", "סיווג", "מיקום", "קישור למפה", "פירוט"];
+    if (!hide) head = head.concat(["שם", "טלפון", "מייל"]);
+    var rows = [head.map(cell).join(",")];
+    items.forEach(function (r) {
+      var row = [r.id, fmt(r.createdAt), ST[r.status] || r.status, r.category, r.location, mapUrl(r), r.details];
+      if (!hide) row = row.concat([r.name, r.phone, r.email]);
+      rows.push(row.map(cell).join(","));
+    });
+    var blob = new Blob(["﻿" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    var a = el("a", { href: URL.createObjectURL(blob), download: "hamra-takalot-" + new Date().toISOString().slice(0, 10) + ".csv" });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  });
+
+  if (token) showPanel();
+})();
+</script>
+</body>
+</html>

@@ -113,4 +113,6 @@ footer details p { margin-top: 0.5rem; }
 }
 
 html, body { overflow-x: clip; }
-#fontBtn { flex: none; }
+.top-actions { flex: none; display: flex; flex-direction: column; gap: 0.4rem; align-items: stretch; }
+.top-actions .btn { min-height: 2.75rem; }
+@media (min-width: 48rem) { .top-actions { flex-direction: row; } }

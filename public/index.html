@@ -54,8 +54,8 @@
       <p class="err" id="e-category" role="alert" hidden>בחרו את סוג התקלה.</p>
     </div>
 
-    <div class="sewage-box full" id="sewageBox">
-      <p><strong id="sewageTitle">ביוב? לא כאן.</strong> <span id="sewageText">פותחים פנייה ישירות במוקד 106 של המועצה:</span></p>
+    <div class="sewage-box blocking full" id="sewageBox" role="alert" hidden>
+      <p><strong>על ביוב לא מדווחים כאן.</strong> אי אפשר לשלוח את הטופס. פתחו פנייה ישירות במוקד 106 של המועצה:</p>
       <div class="row">
         <a class="btn btn-warn btn-small grow" href="tel:106">חיוג ל-106</a>
         <a class="btn btn-ghost btn-small grow" href="https://www.jordanvalley.org.il/162/" target="_blank" rel="noopener">פתיחת פנייה באתר המועצה</a>
@@ -169,9 +169,7 @@
   /* ביוב: חסימה והפניה למוקד 106 */
   function syncSewage() {
     var isSewage = $("category").value === "ביוב";
-    $("sewageBox").classList.toggle("blocking", isSewage);
-    $("sewageTitle").textContent = isSewage ? "על ביוב לא מדווחים כאן." : "ביוב? לא כאן.";
-    $("sewageText").textContent = isSewage ? "אי אפשר לשלוח את הטופס. פתחו פנייה עכשיו במוקד 106 של המועצה:" : "פותחים פנייה ישירות במוקד 106 של המועצה:";
+    $("sewageBox").hidden = !isSewage;
     $("sendBtn").disabled = isSewage;
     $("sendBtn").textContent = isSewage ? "לביוב פונים למוקד 106" : "שליחת הדיווח";
   }
